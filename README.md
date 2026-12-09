@@ -117,12 +117,25 @@ A *direct* segmentation (`DirectAchievable`) has labels `Fin n`, charges price `
 * Lemma 2 mixes full revelation with a labelled segmentation and merges labels by price.
 * Lemma 8, extreme case (lowest and highest valuation both optimal): split off a full-support
   equal-revenue segment and form two segments priced at the lowest and highest valuation.
-* Lemma 8, general case (our construction): let `P` be the set of prior-optimal prices. Peel off
-  small multiples of the equal-revenue laws on `P` and on `P ∪ {k}` for each `k ∉ P`, decompose
-  the rest greedily while keeping all of `P` optimal (`exists_decomposition_on`), randomize each
-  segment between its lowest and highest supported price, split by realized price and merge by
-  price. Each merged segment contains one of the extra equal-revenue segments, which pins down
-  its set of optimal prices, so distinct prices have distinct posteriors.
+* Lemma 8, general case (our construction): let `P` be the set of prior-optimal prices,
+  `a = min P` and `b = max P`. Peel off small multiples of the equal-revenue laws ("tags") on `P`
+  and on `P ∪ {k}` for each `k ∉ P`, decompose the rest greedily while keeping all of `P` optimal
+  (`exists_decomposition_on`), randomize each segment between its lowest and highest supported
+  price, split by realized price and merge by price. Every component keeps all of `P` optimal, and
+  a price outside the support of a positive-weight component is strictly worse than `P` in the
+  merged segment (`not_isOptimal_of_component`). Equal posteriors would give equal optimal prices
+  (`isOptimal_iff_of_posterior_eq`), so:
+  * a segment priced `k ∉ P` contains the tag on `P ∪ {k}`, so no other price outside `P` is
+    optimal there; a segment priced in `P` contains the tag on `P`, so no price outside `P` is
+    optimal there. This separates every pair of prices except `a` and `b`;
+  * only `a` and `b` occur as prices in `P`. When `a < b` and both segments have positive mass,
+    each has exactly `P` as its set of optimal prices, so optimal prices do not separate them.
+    Since the lowest and highest valuation are not both in `P`, one of them, say the lowest
+    (`0 ∉ P`), gets zero mass in the segment priced `a` (all its components have lowest supported
+    price `a > 0`) and positive mass in the segment priced `b` (from the tag on `P ∪ {0}`, whose
+    highest supported price is `b`). Symmetrically, if the highest valuation is not in `P`, the tag
+    on `P ∪ {n - 1}` gives it positive mass only in the segment priced `a`. Normalization keeps
+    zero and positive entries apart, so the posteriors differ (`eq_zero_iff_of_posterior_eq`).
 * Theorem 2 combines Lemmas 2, 3 and 8. At `x^V` the profit-`π*` edge contains only finitely
   many direct points, while it is a nondegenerate segment of the triangle.
 
