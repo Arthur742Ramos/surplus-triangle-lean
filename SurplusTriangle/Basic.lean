@@ -23,11 +23,34 @@ DOI 10.1257/aer.20130848.
 Optimality is stated for unnormalised mass vectors; `isOptimal_smul_iff` shows this is the same
 as optimality for the normalised (posterior) distribution of a positive-mass segment.
 -/
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Order.Interval.Finset.Fin
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Set.Finite.Lattice
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Push
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Prod
 
 open Finset BigOperators
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace SurplusTriangle
 

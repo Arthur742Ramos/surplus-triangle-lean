@@ -1,10 +1,14 @@
-import SurplusTriangle.Basic
+module
+
+public import SurplusTriangle.Basic
 
 /-!
 # Basic lemmas: tails, revenue, optimality, domination of off-support prices
 -/
 
 open Finset BigOperators
+
+@[expose] public section
 
 namespace SurplusTriangle
 
@@ -214,3 +218,5 @@ lemma revenueAt_le_exists {x : Fin n → ℝ} (hx : ∀ j, 0 ≤ x j) [Nonempty 
     exact mul_le_mul_of_nonneg_right hpi (sum_nonneg fun j _ => hx j)
 
 end SurplusTriangle
+
+end

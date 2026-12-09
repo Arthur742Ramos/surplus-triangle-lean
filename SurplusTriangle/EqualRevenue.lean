@@ -1,4 +1,6 @@
-import SurplusTriangle.Lemmas
+module
+
+public import SurplusTriangle.Lemmas
 
 /-!
 # Equal-revenue laws
@@ -14,7 +16,7 @@ We construct it by induction on `S`, inserting a new minimum `a` below `S` and a
 
 open Finset BigOperators
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace SurplusTriangle
 

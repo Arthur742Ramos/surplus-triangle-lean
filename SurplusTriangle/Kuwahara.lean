@@ -1,6 +1,8 @@
-import SurplusTriangle.Necessary
-import SurplusTriangle.Direct
-import SurplusTriangle.Randomized
+module
+
+public import SurplusTriangle.Necessary
+public import SurplusTriangle.Direct
+public import SurplusTriangle.Randomized
 
 /-!
 # Kuwahara (arXiv:2601.07452v1), Example 1
@@ -25,7 +27,7 @@ resulting surplus pair `(1/4, 1)` lies in the triangle (`kuwahara_surplus_mem_tr
 
 open Finset BigOperators
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace SurplusTriangle
 

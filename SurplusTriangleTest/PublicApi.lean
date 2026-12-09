@@ -56,3 +56,12 @@ example (V : Valuations 1) (μ : Market 1) (u π : ℝ) :
 -- Concrete instance: valuations 1, 2, 3 with the uniform prior.
 example (u π : ℝ) : Achievable Example123.V Example123.μ u π ↔ 0 ≤ u ∧ 4/3 ≤ π ∧ u + π ≤ 2 :=
   Example123.achievable_iff u π
+
+-- Arbitrary real prices (optimal against all real prices) give the same achievable set.
+example {n : ℕ} (V : Valuations n) (μ : Market n) (u π : ℝ) :
+    AchievableReal V μ u π ↔ Achievable V μ u π :=
+  achievableReal_iff u π
+
+example {n : ℕ} (V : Valuations n) (μ : Market n) (u π : ℝ) :
+    AchievableReal V μ u π ↔ (u, π) ∈ SurplusTriangleSet V μ :=
+  achievableReal_iff_mem_triangle u π

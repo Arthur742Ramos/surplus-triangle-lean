@@ -1,4 +1,6 @@
-import SurplusTriangle.Sufficiency
+module
+
+public import SurplusTriangle.Sufficiency
 
 /-!
 # A concrete instance: valuations `1, 2, 3`, uniform prior
@@ -10,7 +12,7 @@ Uniform monopoly price is `2` (revenue `2 · 2/3 = 4/3`), so `π* = 4/3`; the ef
 
 open Finset BigOperators
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace SurplusTriangle
 

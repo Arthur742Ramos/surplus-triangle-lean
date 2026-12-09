@@ -1,4 +1,6 @@
-import SurplusTriangle.Lemmas
+module
+
+public import SurplusTriangle.Lemmas
 
 /-!
 # Necessity: every achievable pair lies in the surplus triangle
@@ -12,7 +14,7 @@ The three inequalities of BBM (2015), Theorem 1:
 
 open Finset BigOperators
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace SurplusTriangle
 

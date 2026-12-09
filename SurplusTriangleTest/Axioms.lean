@@ -49,3 +49,9 @@ import SurplusTriangle
 
 /-- info: 'SurplusTriangle.Example123.achievable_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SurplusTriangle.Example123.achievable_iff
+
+/-- info: 'SurplusTriangle.achievableReal_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.achievableReal_iff
+
+/-- info: 'SurplusTriangle.achievableReal_iff_mem_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.achievableReal_iff_mem_triangle

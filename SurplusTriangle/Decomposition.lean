@@ -1,4 +1,6 @@
-import SurplusTriangle.EqualRevenue
+module
+
+public import SurplusTriangle.EqualRevenue
 
 /-!
 # Profit-preserving decomposition by greedy support peeling (BBM 2015, Section II.C)
@@ -16,7 +18,7 @@ are optimal.
 
 open Finset BigOperators
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace SurplusTriangle
 

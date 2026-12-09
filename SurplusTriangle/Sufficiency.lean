@@ -1,5 +1,7 @@
-import SurplusTriangle.Necessary
-import SurplusTriangle.Decomposition
+module
+
+public import SurplusTriangle.Necessary
+public import SurplusTriangle.Decomposition
 
 /-!
 # Sufficiency and the full characterisation (BBM 2015, Theorem 1)
@@ -16,7 +18,7 @@ import SurplusTriangle.Decomposition
 
 open Finset BigOperators
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace SurplusTriangle
 

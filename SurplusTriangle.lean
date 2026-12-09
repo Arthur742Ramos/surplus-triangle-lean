@@ -1,13 +1,16 @@
 /-
 Public entry point of the `SurplusTriangle` library.
 -/
-import SurplusTriangle.Basic
-import SurplusTriangle.Lemmas
-import SurplusTriangle.Necessary
-import SurplusTriangle.Direct
-import SurplusTriangle.Randomized
-import SurplusTriangle.Kuwahara
-import SurplusTriangle.EqualRevenue
-import SurplusTriangle.Decomposition
-import SurplusTriangle.Sufficiency
-import SurplusTriangle.Examples
+module
+
+public import SurplusTriangle.Basic
+public import SurplusTriangle.Lemmas
+public import SurplusTriangle.Necessary
+public import SurplusTriangle.Direct
+public import SurplusTriangle.Randomized
+public import SurplusTriangle.Kuwahara
+public import SurplusTriangle.EqualRevenue
+public import SurplusTriangle.Decomposition
+public import SurplusTriangle.Sufficiency
+public import SurplusTriangle.Examples
+public import SurplusTriangle.RealPrices

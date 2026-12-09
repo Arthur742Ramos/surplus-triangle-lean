@@ -1,5 +1,7 @@
-import SurplusTriangle.Necessary
-import SurplusTriangle.Direct
+module
+
+public import SurplusTriangle.Necessary
+public import SurplusTriangle.Direct
 
 /-!
 # Randomised pricing rules and splitting by price
@@ -17,7 +19,7 @@ randomised pricing achieves nothing beyond labelled deterministic pricing
 
 open Finset BigOperators
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace SurplusTriangle
 

@@ -1,4 +1,6 @@
-import SurplusTriangle.Lemmas
+module
+
+public import SurplusTriangle.Lemmas
 
 /-!
 # Posteriors, induced joint laws, and posterior-identified segmentations
@@ -12,7 +14,7 @@ note (arXiv:2601.07452v1) on BBM's "direct segmentation" claim.
 
 open Finset BigOperators
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace SurplusTriangle
 
