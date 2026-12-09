@@ -14,3 +14,5 @@ public import SurplusTriangle.Decomposition
 public import SurplusTriangle.Sufficiency
 public import SurplusTriangle.Examples
 public import SurplusTriangle.RealPrices
+public import SurplusTriangle.DirectLemmas
+public import SurplusTriangle.KuwaharaDirect

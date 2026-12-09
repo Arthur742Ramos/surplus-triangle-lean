@@ -65,3 +65,24 @@ example {n : ℕ} (V : Valuations n) (μ : Market n) (u π : ℝ) :
 example {n : ℕ} (V : Valuations n) (μ : Market n) (u π : ℝ) :
     AchievableReal V μ u π ↔ (u, π) ∈ SurplusTriangleSet V μ :=
   achievableReal_iff_mem_triangle u π
+
+-- Kuwahara, Theorem 2: direct segmentations reach the whole triangle iff the prior is not `x^V`.
+example {n : ℕ} (V : Valuations n) (μ : Market n) (hFS : μ.FullSupport) (hn : 2 ≤ n) :
+    (∀ u π, DirectAchievable V μ u π ↔ (u, π) ∈ SurplusTriangleSet V μ) ↔
+      μ.mass ≠ xV V (by omega) :=
+  kuwahara_theorem2 hFS hn
+
+-- Kuwahara, Proposition 1: the direct set at the equal-revenue prior.
+example {n : ℕ} (V : Valuations n) (μ : Market n) (hFS : μ.FullSupport) (hn : 0 < n)
+    (hV : μ.mass = xV V hn) (u π : ℝ) :
+    DirectAchievable V μ u π ↔
+      (0 ≤ u ∧ monopolyProfit V μ.mass < π ∧ u + π ≤ efficientSurplus V μ.mass) ∨
+      (π = monopolyProfit V μ.mass ∧ ∃ k, u = consumerSurplus V μ.mass k) :=
+  kuwahara_prop1 hFS hn hV u π
+
+-- Kuwahara, Lemmas 2 and 8.
+example {n : ℕ} (V : Valuations n) (μ : Market n) (hFS : μ.FullSupport) (hn : 2 ≤ n)
+    (hnot : ¬ ∀ k, IsOptimal V μ.mass k) (u : ℝ) (hu0 : 0 ≤ u)
+    (huD : u ≤ efficientSurplus V μ.mass - monopolyProfit V μ.mass) :
+    DirectAchievable V μ u (monopolyProfit V μ.mass) :=
+  direct_of_profit_eq hFS hn hnot hu0 huD

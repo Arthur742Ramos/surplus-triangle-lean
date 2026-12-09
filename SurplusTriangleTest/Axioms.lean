@@ -55,3 +55,18 @@ import SurplusTriangle
 
 /-- info: 'SurplusTriangle.achievableReal_iff_mem_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SurplusTriangle.achievableReal_iff_mem_triangle
+
+/-- info: 'SurplusTriangle.direct_of_monopolyProfit_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.direct_of_monopolyProfit_lt
+
+/-- info: 'SurplusTriangle.exists_eq_consumerSurplus_of_direct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.exists_eq_consumerSurplus_of_direct
+
+/-- info: 'SurplusTriangle.kuwahara_prop1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.kuwahara_prop1
+
+/-- info: 'SurplusTriangle.direct_of_profit_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.direct_of_profit_eq
+
+/-- info: 'SurplusTriangle.kuwahara_theorem2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.kuwahara_theorem2

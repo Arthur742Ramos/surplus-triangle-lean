@@ -1,7 +1,8 @@
 # surplus-triangle-lean
 
 Lean 4 / Mathlib formalization of the finite surplus triangle for third-degree price
-discrimination, and of Kuwahara's Example 1 on posterior-identified segmentations.
+discrimination, and of Kuwahara's results on direct (posterior-identified) segmentations:
+Example 1, Proposition 1 and Theorem 2.
 
 All statements listed under "Coverage" are proved with no `sorry`, no `admit`, and no new axioms.
 The only exceptions are the intentional `sorry` placeholders in the Comparator challenge file
@@ -15,18 +16,21 @@ The only exceptions are the intentional `sorry` placeholders in the Comparator c
   triangle) and the constructive argument of Section II.C (equal-revenue segments obtained by
   greedy extraction, then pricing at the lowest or highest supported valuation) are theirs.
 * Keita Kuwahara, *A Note on "The Limits of Price Discrimination" by Bergemann, Brooks, and
-  Morris*, arXiv:[2601.07452v1](https://arxiv.org/abs/2601.07452v1). Example 1 is theirs.
+  Morris*, arXiv:[2601.07452v1](https://arxiv.org/abs/2601.07452v1). Example 1,
+  Proposition 1, Theorem 2 and the supporting Lemmas 2, 3 and 8 are theirs.
 
 This repository machine-checks these results in one finite model, described below. The proofs
-follow the published arguments. Lean-specific choices, such as labelled segments and the
-induction used to build the equal-revenue law, are ours.
+follow the published arguments where they are given in enough detail. Lean-specific choices,
+such as labelled segments and the induction used to build the equal-revenue law, are ours. The
+explicit segmentation used in the Lean proof of Kuwahara's Lemma 8 (see below) is our own
+construction; it proves the same statement but is not claimed to be the paper's.
 
 ## Model
 
 * `Valuations n`: valuations `0 < v 0 < v 1 < ⋯ < v (n-1)`, for any `n`.
 * Zero marginal cost. Prices lie on the valuation grid and are indexed by `Fin n`. A buyer of
-  type `j` buys at price index `i` iff `i ≤ j` (purchase at equality). Off-grid real prices are
-  weakly dominated by a grid price (`revenueAt_le_exists`).
+  type `j` buys at price index `i` iff `i ≤ j` (purchase at equality). Arbitrary real prices are
+  treated in `RealPrices.lean` and give the same achievable set (see Coverage).
 * `Market n`: a prior, i.e. a probability vector on types.
 * `Segmentation μ L`: a finite label type `L` and nonnegative joint masses `mass l j` whose sum
   over labels is the prior. Labels are **not** identified by their posterior, so two labels may
@@ -59,6 +63,12 @@ induction used to build the equal-revenue law, are ours.
 | Randomized pricing splits by realized price into labels, preserving CS, PS and the joint law | `achievable_of_randomized`, `RandomizedPricing.split_*` | `Randomized.lean` |
 | Kuwahara Example 1: no posterior-identified segmentation with deterministic optimal prices induces the joint law | `Kuwahara.kuwahara_no_posteriorIdentified` | `Kuwahara.lean` |
 | Kuwahara Example 1: realized by Kuwahara's randomized rule and by two labels with the same posterior | `Kuwahara.kuwahara_example1`, `Kuwahara.kuwahara_labelled` | `Kuwahara.lean` |
+| BBM Theorem 1 with arbitrary real prices: a real price optimal against all real prices in a positive-mass segment lies on the valuation grid, and `AchievableReal` (one real price per label) gives the same set | `achievableReal_iff`, `achievableReal_iff_mem_triangle`, `eq_grid_of_isOptimalReal`, `isOptimalReal_grid_iff` | `RealPrices.lean` |
+| Kuwahara Lemma 2: with full support, every triangle point with `π > π*` is attained by a direct segmentation | `direct_of_monopolyProfit_lt` | `KuwaharaDirect.lean` |
+| Kuwahara Lemma 3: if every price is optimal at the prior, a direct segmentation with profit `π*` has consumer surplus `CS(μ, k)` for some price `k` | `exists_eq_consumerSurplus_of_direct` | `KuwaharaDirect.lean` |
+| Kuwahara Lemma 8: with full support, `n ≥ 2` and prior `≠ x^V`, every `(u, π*)` with `0 ≤ u ≤ w* − π*` is attained by a direct segmentation | `direct_of_profit_eq` (cases `direct_of_profit_eq_extreme`, `direct_of_profit_eq_general`) | `KuwaharaDirect.lean` |
+| **Kuwahara Proposition 1**: at the prior `x^V`, `(u, π)` is direct-achievable iff `0 ≤ u`, `π* < π`, `u + π ≤ w*`, or `π = π*` and `u = CS(x^V, k)` for some `k` | `kuwahara_prop1` | `KuwaharaDirect.lean` |
+| **Kuwahara Theorem 2**: with full support and `n ≥ 2`, direct segmentations attain exactly the triangle iff the prior is not `x^V` | `kuwahara_theorem2` | `KuwaharaDirect.lean` |
 | Concrete instance: valuations `1, 2, 3` with uniform prior, `π* = 4/3`, `w* = 2` | `Example123.achievable_iff` | `Examples.lean` |
 
 ### Proof outline of sufficiency (BBM Section II.C)
@@ -97,6 +107,25 @@ segmentation with an optimal pricing rule has a corresponding *direct* segmentat
 same joint law. Kuwahara's note states that the main result, Theorem 1, is unaffected. Here the
 example's surplus pair `(1/4, 1)` lies in the triangle (`kuwahara_surplus_mem_triangle`).
 
+### Kuwahara's Theorem 2 and Proposition 1
+
+A *direct* segmentation (`DirectAchievable`) has labels `Fin n`, charges price `k` in segment
+`k`, is optimal, and is posterior-identified. `xV V h` is the equal-revenue prior
+(`x^V_k = v_0 / v_k − v_0 / v_{k+1}`), the unique prior at which every price is optimal
+(`eq_xV_iff`). Both results assume a full-support prior (`Market.FullSupport`).
+
+* Lemma 2 mixes full revelation with a labelled segmentation and merges labels by price.
+* Lemma 8, extreme case (lowest and highest valuation both optimal): split off a full-support
+  equal-revenue segment and form two segments priced at the lowest and highest valuation.
+* Lemma 8, general case (our construction): let `P` be the set of prior-optimal prices. Peel off
+  small multiples of the equal-revenue laws on `P` and on `P ∪ {k}` for each `k ∉ P`, decompose
+  the rest greedily while keeping all of `P` optimal (`exists_decomposition_on`), randomize each
+  segment between its lowest and highest supported price, split by realized price and merge by
+  price. Each merged segment contains one of the extra equal-revenue segments, which pins down
+  its set of optimal prices, so distinct prices have distinct posteriors.
+* Theorem 2 combines Lemmas 2, 3 and 8. At `x^V` the profit-`π*` edge contains only finitely
+  many direct points, while it is a nondegenerate segment of the triangle.
+
 ## Build, tests and audits
 
 ```
@@ -108,6 +137,8 @@ lake comparator                   # Comparator gate (needs bubblewrap), see belo
 ```
 
 * Pinned toolchain: Lean `v4.36.0` with Mathlib tag `v4.36.0`. The only dependency is Mathlib.
+* Every file is a Lean module (`module` / `public import`) importing only the specific Mathlib
+  modules it needs; nothing imports all of `Mathlib`.
 * `SurplusTriangleTest/PublicApi.lean` checks the advertised statements through the single public
   entry point `import SurplusTriangle`.
 * `SurplusTriangleTest/Axioms.lean` uses `#guard_msgs` on `#print axioms`, so the test build
@@ -116,8 +147,9 @@ lake comparator                   # Comparator gate (needs bubblewrap), see belo
 
 ### Comparator gate (separate from the library)
 
-`Challenge.lean` states three theorems with `sorry`: BBM Theorem 1, Kuwahara Example 1
-impossibility, and Kuwahara Example 1 labelled realization. The statements use only the
+`Challenge.lean` states five theorems with `sorry`: BBM Theorem 1, Kuwahara Example 1
+impossibility, Kuwahara Example 1 labelled realization, Kuwahara Theorem 2 and Kuwahara
+Proposition 1. The statements use only the
 definitions in `SurplusTriangle/Basic.lean` and `SurplusTriangle/Direct.lean`, which contain no
 theorems. `Solution.lean` proves them from the library. `comparator.json` permits only `propext`,
 `Quot.sound` and `Classical.choice`. `lake comparator` (built into Lake since Lean v4.35)
@@ -126,10 +158,11 @@ and replays the solution through the kernel. The package is not registered anywh
 
 ## Known limitations
 
-* Prices are restricted to the valuation grid. `revenueAt_le_exists` justifies this, but
-  segmentations with off-grid prices are not modeled.
+* Only finitely many valuation types and finite label sets are modeled; BBM's continuum results
+  are not covered.
 * Segment optimality is stated for unnormalized masses, which is equivalent to optimality for the
   posterior (`isOptimal_smul_iff`).
 * `monopolyProfit` is defined as a supremum over grid prices. When `n = 0` it is `0`, but there
   is no prior market in that case.
-* Kuwahara's general results (Theorem 2, Proposition 1) are not formalized, only Example 1.
+* Kuwahara's Theorem 2 and Proposition 1 are formalized under the full-support assumption, with
+  `n ≥ 2` for Theorem 2.

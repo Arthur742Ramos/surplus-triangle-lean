@@ -27,3 +27,16 @@ theorem kuwahara_example1_labelled (V : Valuations 2) (hV : V.v = ![1, 2])
   subst hV' hμ'
   exact ⟨Bool, inferInstance, Kuwahara.labelledSeg, Kuwahara.labelledPrice,
     Kuwahara.kuwahara_labelled.1, Kuwahara.kuwahara_labelled.2.1⟩
+
+theorem kuwahara_theorem2 {n : ℕ} (V : Valuations n) (μ : Market n) (hFS : μ.FullSupport)
+    (hn : 2 ≤ n) :
+    (∀ u π, DirectAchievable V μ u π ↔ (u, π) ∈ SurplusTriangleSet V μ) ↔
+      μ.mass ≠ xV V (by omega) :=
+  SurplusTriangle.kuwahara_theorem2 hFS hn
+
+theorem kuwahara_prop1 {n : ℕ} (V : Valuations n) (μ : Market n) (hFS : μ.FullSupport)
+    (hn : 0 < n) (hV : μ.mass = xV V hn) (u π : ℝ) :
+    DirectAchievable V μ u π ↔
+      (0 ≤ u ∧ monopolyProfit V μ.mass < π ∧ u + π ≤ efficientSurplus V μ.mass) ∨
+      (π = monopolyProfit V μ.mass ∧ ∃ k, u = consumerSurplus V μ.mass k) :=
+  SurplusTriangle.kuwahara_prop1 hFS hn hV u π

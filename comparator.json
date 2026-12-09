@@ -1,7 +1,17 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["bbm_theorem1", "kuwahara_example1_impossible", "kuwahara_example1_labelled"],
+  "theorem_names": [
+    "bbm_theorem1",
+    "kuwahara_example1_impossible",
+    "kuwahara_example1_labelled",
+    "kuwahara_theorem2",
+    "kuwahara_prop1"
+  ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

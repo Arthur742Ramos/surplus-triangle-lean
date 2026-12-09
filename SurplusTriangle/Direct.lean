@@ -37,6 +37,23 @@ def jointLaw (σ : Segmentation μ L) (p : L → Fin n) (j i : Fin n) : ℝ :=
 
 end Segmentation
 
+/-- Every valuation type has positive prior mass (Kuwahara's standing assumption). -/
+def Market.FullSupport (μ : Market n) : Prop := ∀ j, 0 < μ.mass j
+
+/-- `(u, π)` is achievable by a *direct segmentation* in the original sense of BBM (2015) as
+formalized by Kuwahara (arXiv:2601.07452v1): one segment per price `k` (label type `Fin n`),
+priced deterministically at `k`, the price optimal in every positive-mass segment, and
+distinct positive-mass segments having distinct posteriors (segments are markets, so two
+segments cannot share a distribution of valuations). -/
+def DirectAchievable (V : Valuations n) (μ : Market n) (u π : ℝ) : Prop :=
+  ∃ σ : Segmentation μ (Fin n), σ.Optimal V id ∧ σ.PosteriorIdentified ∧
+    σ.consumerSurplus V id = u ∧ σ.producerSurplus V id = π
+
+/-- The market `x^V` at which every price is optimal: its upper tails are `v 0 / v k`, i.e.
+`x^V k = v 0 (1 / v k - 1 / v (k+1))`, with `1 / v n := 0`. -/
+def xV (V : Valuations n) (h : 0 < n) : Fin n → ℝ := fun k =>
+  V.v ⟨0, h⟩ / V.v k - if hk : k.val + 1 < n then V.v ⟨0, h⟩ / V.v ⟨k.val + 1, hk⟩ else 0
+
 end SurplusTriangle
 
 end
