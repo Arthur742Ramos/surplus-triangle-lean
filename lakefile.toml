@@ -1,0 +1,19 @@
+name = "SurplusTriangle"
+version = "0.1.0"
+defaultTargets = ["SurplusTriangle"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SurplusTriangle"
+
+[[lean_lib]]
+name = "SurplusTriangleTest"
