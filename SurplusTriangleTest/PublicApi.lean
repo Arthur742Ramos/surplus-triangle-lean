@@ -2,6 +2,8 @@
 Tests that the public results are reachable from the single public entry point
 `import SurplusTriangle` and have the advertised statements.
 -/
+module
+
 import SurplusTriangle
 
 open SurplusTriangle

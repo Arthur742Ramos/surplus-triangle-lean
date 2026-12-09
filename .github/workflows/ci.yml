@@ -13,6 +13,13 @@ jobs:
           test: true
       - name: No sorry / admit / axiom declarations
         run: scripts/check_no_sorry.sh
+      - name: Every Lean source is a module; Challenge imports only Mathlib
+        run: |
+          missing=$(git ls-files '*.lean' | grep -vx 'lakefile.lean' | while read -r f; do
+            grep -qE '^module[[:space:]]*$' "$f" || echo "$f"; done)
+          if [ -n "$missing" ]; then echo "::error::missing module header: $missing"; exit 1; fi
+          bad=$(grep -E '^(public[[:space:]]+)?import[[:space:]]' Challenge.lean | grep -vE 'import[[:space:]]+Mathlib(\.|[[:space:]]*$)' || true)
+          if [ -n "$bad" ]; then echo "::error::Challenge.lean imports outside Mathlib: $bad"; exit 1; fi
 
   comparator:
     # Separate gate: Comparator challenge/solution check (sandboxed, standard axioms only).
