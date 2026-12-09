@@ -9,7 +9,26 @@ jobs:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
         with:
-          build-args: "SurplusTriangle SurplusTriangleTest"
           use-mathlib-cache: true
+          test: true
       - name: No sorry / admit / axiom declarations
         run: scripts/check_no_sorry.sh
+
+  comparator:
+    # Separate gate: Comparator challenge/solution check (sandboxed, standard axioms only).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install bubblewrap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          # Ubuntu 24.04 runners restrict unprivileged user namespaces through AppArmor.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          test: false
+          build-args: "SurplusTriangle Solution"
+      - name: lake comparator
+        run: lake comparator

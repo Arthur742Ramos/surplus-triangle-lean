@@ -19,3 +19,33 @@ import SurplusTriangle
 
 /-- info: 'SurplusTriangle.Kuwahara.kuwahara_surplus_mem_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SurplusTriangle.Kuwahara.kuwahara_surplus_mem_triangle
+
+/-- info: 'SurplusTriangle.achievable_iff_mem_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.achievable_iff_mem_triangle
+
+/-- info: 'SurplusTriangle.achievableSet_eq_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.achievableSet_eq_triangle
+
+/-- info: 'SurplusTriangle.achievable_of_mem_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.achievable_of_mem_triangle
+
+/-- info: 'SurplusTriangle.exists_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.exists_decomposition
+
+/-- info: 'SurplusTriangle.exists_equalRevenue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.exists_equalRevenue
+
+/-- info: 'SurplusTriangle.achievable_minCorner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.achievable_minCorner
+
+/-- info: 'SurplusTriangle.achievable_consumerCorner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.achievable_consumerCorner
+
+/-- info: 'SurplusTriangle.achievable_fullRevelation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.achievable_fullRevelation
+
+/-- info: 'SurplusTriangle.revenueAt_le_exists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.revenueAt_le_exists
+
+/-- info: 'SurplusTriangle.Example123.achievable_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SurplusTriangle.Example123.achievable_iff

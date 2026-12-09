@@ -25,3 +25,34 @@ example : ¬ ∃ (L : Type) (_ : Fintype L) (σ : Segmentation Kuwahara.μ L) (p
 
 example : ((1 : ℝ) / 4, (1 : ℝ)) ∈ SurplusTriangleSet Kuwahara.V Kuwahara.μ :=
   Kuwahara.kuwahara_surplus_mem_triangle
+
+-- BBM (2015), Theorem 1: the full characterisation, for every finite support size.
+example {n : ℕ} (V : Valuations n) (μ : Market n) (u π : ℝ) :
+    Achievable V μ u π ↔ 0 ≤ u ∧ monopolyProfit V μ.mass ≤ π ∧ u + π ≤ efficientSurplus V μ.mass :=
+  achievable_iff_mem_triangle u π
+
+example {n : ℕ} (V : Valuations n) (μ : Market n) :
+    {q : ℝ × ℝ | Achievable V μ q.1 q.2} = SurplusTriangleSet V μ :=
+  achievableSet_eq_triangle
+
+-- The three corners.
+example {n : ℕ} (V : Valuations n) (μ : Market n) :
+    Achievable V μ 0 (monopolyProfit V μ.mass) ∧
+    Achievable V μ (efficientSurplus V μ.mass - monopolyProfit V μ.mass) (monopolyProfit V μ.mass) ∧
+    Achievable V μ 0 (efficientSurplus V μ.mass) :=
+  ⟨achievable_minCorner, achievable_consumerCorner, achievable_fullRevelation⟩
+
+-- Greedy decomposition into good segments for a reference optimal price.
+example {n : ℕ} (V : Valuations n) (i₀ : Fin n) (r : Fin n → ℝ) (hr : ∀ j, 0 ≤ r j)
+    (h : IsOptimal V r i₀) :
+    ∃ (m : ℕ) (x : Fin m → Fin n → ℝ), (∀ l, GoodSegment V i₀ (x l)) ∧ ∑ l, x l = r :=
+  exists_decomposition V i₀ _ r hr le_rfl h
+
+-- Degenerate triangle: a single valuation type.
+example (V : Valuations 1) (μ : Market 1) (u π : ℝ) :
+    Achievable V μ u π ↔ (u, π) ∈ SurplusTriangleSet V μ :=
+  achievable_iff_mem_triangle u π
+
+-- Concrete instance: valuations 1, 2, 3 with the uniform prior.
+example (u π : ℝ) : Achievable Example123.V Example123.μ u π ↔ 0 ≤ u ∧ 4/3 ≤ π ∧ u + π ≤ 2 :=
+  Example123.achievable_iff u π
