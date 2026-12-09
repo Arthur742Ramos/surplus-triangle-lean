@@ -149,12 +149,30 @@ lake comparator                   # Comparator gate (needs bubblewrap), see belo
 
 `Challenge.lean` states five theorems with `sorry`: BBM Theorem 1, Kuwahara Example 1
 impossibility, Kuwahara Example 1 labelled realization, Kuwahara Theorem 2 and Kuwahara
-Proposition 1. The statements use only the
-definitions in `SurplusTriangle/Basic.lean` and `SurplusTriangle/Direct.lean`, which contain no
-theorems. `Solution.lean` proves them from the library. `comparator.json` permits only `propext`,
-`Quot.sound` and `Classical.choice`. `lake comparator` (built into Lake since Lean v4.35)
-builds both modules in a bubblewrap sandbox, checks that the statements agree, audits the axioms
-and replays the solution through the kernel. The package is not registered anywhere.
+Proposition 1. It is self-contained: it imports only Mathlib (the import list of
+`SurplusTriangle/Basic.lean`) and none of this project's modules. It restates verbatim, under the
+same names, the statement-bearing definitions of `SurplusTriangle/Basic.lean` and
+`SurplusTriangle/Direct.lean`. `Solution.lean` imports the library and proves the five statements.
+
+`comparator.json` permits only `propext`, `Quot.sound` and `Classical.choice`, and leaves
+`definition_names` empty on purpose. In Comparator a name in `definition_names` is a *definition
+hole*: its value is left to the solution and only its type is compared. With the list empty,
+Comparator follows every constant the five statements mention and requires the Challenge copy
+and the library constant to be identical, value included. So a Challenge definition that
+drifts from the library is rejected (`Const does not match between challenge and target ...`).
+
+`lake comparator` (built into Lake since Lean v4.35) builds both modules in a bubblewrap
+sandbox, compares them, audits the axioms and replays the solution through the kernel.
+
+### Palomar packaging
+
+* `formalization.yaml` (schema v0.4) records authorship, sources, AI use, review status and
+  the alignment of the five Comparator statements with the cited results.
+* `.github/workflows/palomar-preflight.yml` runs the full mechanical preflight of the pinned
+  PalomarSubmission pipeline (`e54accd4d2753bddebc7a485cad6f6ca73ec6df5`, profile
+  `palomar-standard-v1`) on every branch push and on `workflow_dispatch`. It is advisory, holds
+  no Palomar credentials, and uploads the report as the artifact `mechanical-report-<request_id>`.
+  The package has not been submitted to or registered with Palomar.
 
 ## Known limitations
 
@@ -166,3 +184,7 @@ and replays the solution through the kernel. The package is not registered anywh
   is no prior market in that case.
 * Kuwahara's Theorem 2 and Proposition 1 are formalized under the full-support assumption, with
   `n ≥ 2` for Theorem 2.
+
+## License
+
+Apache License 2.0; see [`LICENSE`](LICENSE).

@@ -3,6 +3,8 @@ Axiom audit: every public theorem depends only on the standard axioms
 `propext`, `Classical.choice` and `Quot.sound` (no `sorryAx`, no custom axioms).
 `#guard_msgs` makes the build fail if the reported axiom set changes.
 -/
+module
+
 import SurplusTriangle
 
 /-- info: 'SurplusTriangle.achievable_mem_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/

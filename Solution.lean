@@ -1,9 +1,21 @@
 /-
-Comparator solution: proofs of the statements in `Challenge.lean` from the public library.
+Copyright (c) 2026. Released under the Apache 2.0 license.
 -/
-import SurplusTriangle
+module
+
+public import SurplusTriangle
+
+/-!
+# Comparator solution
+
+Proofs of the five statements of `Challenge.lean` from the public library. The statement-bearing
+definitions come from the library (`SurplusTriangle.Basic`, `SurplusTriangle.Direct`); Comparator
+checks that they coincide, value included, with the copies in `Challenge.lean`.
+-/
 
 open SurplusTriangle
+
+public section
 
 theorem bbm_theorem1 {n : ℕ} (V : Valuations n) (μ : Market n) (u π : ℝ) :
     Achievable V μ u π ↔ (u, π) ∈ SurplusTriangleSet V μ :=
@@ -31,7 +43,7 @@ theorem kuwahara_example1_labelled (V : Valuations 2) (hV : V.v = ![1, 2])
 theorem kuwahara_theorem2 {n : ℕ} (V : Valuations n) (μ : Market n) (hFS : μ.FullSupport)
     (hn : 2 ≤ n) :
     (∀ u π, DirectAchievable V μ u π ↔ (u, π) ∈ SurplusTriangleSet V μ) ↔
-      μ.mass ≠ xV V (by omega) :=
+      μ.mass ≠ xV V (Nat.lt_of_lt_of_le Nat.zero_lt_two hn) :=
   SurplusTriangle.kuwahara_theorem2 hFS hn
 
 theorem kuwahara_prop1 {n : ℕ} (V : Valuations n) (μ : Market n) (hFS : μ.FullSupport)
@@ -40,3 +52,5 @@ theorem kuwahara_prop1 {n : ℕ} (V : Valuations n) (μ : Market n) (hFS : μ.Fu
       (0 ≤ u ∧ monopolyProfit V μ.mass < π ∧ u + π ≤ efficientSurplus V μ.mass) ∨
       (π = monopolyProfit V μ.mass ∧ ∃ k, u = consumerSurplus V μ.mass k) :=
   SurplusTriangle.kuwahara_prop1 hFS hn hV u π
+
+end
