@@ -117,7 +117,7 @@ A *direct* segmentation (`DirectAchievable`) has labels `Fin n`, charges price `
 * Lemma 2 mixes full revelation with a labelled segmentation and merges labels by price.
 * Lemma 8, extreme case (lowest and highest valuation both optimal, prior `μ ≠ x^V`;
   `direct_of_profit_eq_extreme`):
-  * Let `e > 0` be the full-support equal-revenue law (every price earns the same revenue), let
+  * Let `e > 0` be the full-support equal-revenue vector scaled so every price earns revenue `1`. Let
     `c = min_j μ_j / e_j`, attained at `j₀`, and set `z₁ = c e`, `z₂ = μ − z₁`. Then `z₂ ≥ 0`,
     `z₂ j₀ = 0`, and `z₂ ≠ 0` since otherwise `μ = c e` would make every price optimal, i.e.
     `μ = x^V`. Every price earns revenue `c` on `z₁`, so revenue on `z₂` is revenue on `μ` minus
@@ -207,7 +207,6 @@ sandbox, compares them, audits the axioms and replays the solution through the k
   PalomarSubmission pipeline (`e54accd4d2753bddebc7a485cad6f6ca73ec6df5`, profile
   `palomar-standard-v1`) on every branch push and on `workflow_dispatch`. It is advisory, holds
   no Palomar credentials, and uploads the report as the artifact `mechanical-report-<request_id>`.
-  The package has not been submitted to or registered with Palomar.
 
 ## Known limitations
 
