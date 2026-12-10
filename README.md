@@ -115,8 +115,30 @@ A *direct* segmentation (`DirectAchievable`) has labels `Fin n`, charges price `
 (`eq_xV_iff`). Both results assume a full-support prior (`Market.FullSupport`).
 
 * Lemma 2 mixes full revelation with a labelled segmentation and merges labels by price.
-* Lemma 8, extreme case (lowest and highest valuation both optimal): split off a full-support
-  equal-revenue segment and form two segments priced at the lowest and highest valuation.
+* Lemma 8, extreme case (lowest and highest valuation both optimal, prior `μ ≠ x^V`;
+  `direct_of_profit_eq_extreme`):
+  * Let `e > 0` be the full-support equal-revenue vector scaled so every price earns revenue `1`. Let
+    `c = min_j μ_j / e_j`, attained at `j₀`, and set `z₁ = c e`, `z₂ = μ − z₁`. Then `z₂ ≥ 0`,
+    `z₂ j₀ = 0`, and `z₂ ≠ 0` since otherwise `μ = c e` would make every price optimal, i.e.
+    `μ = x^V`. Every price earns revenue `c` on `z₁`, so revenue on `z₂` is revenue on `μ` minus
+    the constant `c`; hence both the lowest and the highest price stay optimal on `z₂`.
+  * Let `C_i` be the consumer surplus of `z_i` at the lowest price. Both are positive: `z₁` has
+    mass at the highest valuation, and so does `z₂`, because the highest price is optimal for the
+    nonzero residual `z₂` and therefore lies in its support. Moreover
+    `C₁ + C₂ = CS(μ, lowest) = w* − π* =: D`.
+  * Weights (`exists_weights`): for `0 < u < D` put `s = u / D`,
+    `τ = min((1 − s) / C₂, s / C₁) > 0`, `a = s + τ C₂`, `b = s − τ C₁`. Then `a, b ∈ [0, 1]`,
+    `a > b` and `a C₁ + b C₂ = u`. For `u = 0` take `a = b = 0`; for `u = D` take `a = b = 1`.
+  * Segments: `A = a z₁ + b z₂` priced at the lowest valuation and
+    `B = (1 − a) z₁ + (1 − b) z₂` priced at the highest; `A + B = μ`. Both prices are optimal in
+    each segment, total profit is `c + R(z₂) = π*`, and `B` gives zero consumer surplus at the
+    highest price, so consumer surplus is `a C₁ + b C₂ = u`.
+  * Distinct posteriors: if both have positive mass and equal normalized posteriors, then
+    `A = λ B` with `λ > 0`. At `j₀` (where `z₂ = 0`) cancel `z₁ j₀ > 0` to get `a = λ (1 − a)`.
+    At a coordinate `j` with `z₂ j > 0`, cancel the `z₁` term using that identity to get
+    `b = λ (1 − b)`. Both give `a = b = λ / (1 + λ)`, contradicting `a ≠ b`. At the endpoints
+    `a = b = 0` or `a = b = 1`, only `B` or only `A` has positive mass, so no pair of distinct
+    positive-mass segments needs comparing.
 * Lemma 8, general case (our construction): let `P` be the set of prior-optimal prices,
   `a = min P` and `b = max P`. Peel off small multiples of the equal-revenue laws ("tags") on `P`
   and on `P ∪ {k}` for each `k ∉ P`, decompose the rest greedily while keeping all of `P` optimal
@@ -185,7 +207,6 @@ sandbox, compares them, audits the axioms and replays the solution through the k
   PalomarSubmission pipeline (`e54accd4d2753bddebc7a485cad6f6ca73ec6df5`, profile
   `palomar-standard-v1`) on every branch push and on `workflow_dispatch`. It is advisory, holds
   no Palomar credentials, and uploads the report as the artifact `mechanical-report-<request_id>`.
-  The package has not been submitted to or registered with Palomar.
 
 ## Known limitations
 
